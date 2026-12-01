@@ -3,7 +3,7 @@
  * Prepara una foto de producto para la web, con la máxima calidad posible.
  *
  * Uso:
- *   npm run foto -- <id-del-producto> <ruta-a-la-foto> [--paquete=izq,arriba,der,abajo]
+ *   npm run foto -- <id-del-producto> <ruta-a-la-foto> [--paquete=izq,arriba,der,abajo] [--alto=86]
  *   npm run foto -- --lista            (muestra los ids de los productos)
  *
  * El id es "marca-producto-presentación" en minúsculas y sin tildes, por ejemplo
@@ -16,6 +16,8 @@
  *     78 % del alto, centrado, con 13 % de aire arriba para las etiquetas de
  *     stock. Así todos los paquetes se ven del mismo tamaño en la grilla,
  *     aunque las fotos se hayan sacado a distinta distancia.
+ *     Con --alto=86 el paquete ocupa el 86 % (para los de 1 kg, que así se ven
+ *     un poco más grandes que los de medio kilo).
  *   - Convierte los colores a sRGB (las fotos de iPhone vienen en Display P3).
  *   - Genera 640 y 1280 px en AVIF y WebP (alta calidad) y un JPG de respaldo.
  *     Cada pantalla descarga el tamaño que necesita (srcset).
@@ -44,12 +46,18 @@ const slugify = (value) =>
 
 const args = process.argv.slice(2);
 const paqueteArg = args.find((a) => a.startsWith('--paquete='));
-const [id, file] = args.filter((a) => a !== paqueteArg);
+const altoArg = args.find((a) => a.startsWith('--alto='));
+const [id, file] = args.filter((a) => a !== paqueteArg && a !== altoArg);
 
-/** Ocupación del paquete en el cuadrado y aire por encima. */
-const PAQUETE_ALTO = 0.78;
+/** Ocupación del paquete en el cuadrado (78 % para medio kilo, --alto=86 para el kilo). */
+const PAQUETE_ALTO = altoArg ? Number(altoArg.slice('--alto='.length)) / 100 : 0.78;
+if (!(PAQUETE_ALTO >= 0.5 && PAQUETE_ALTO <= 0.95)) {
+  console.error('--alto espera un porcentaje entre 50 y 95 (por ejemplo --alto=86)');
+  process.exit(1);
+}
 const PAQUETE_ANCHO_MAX = 0.85;
-const AIRE_ARRIBA = 0.13;
+/** Del espacio libre, ~60 % va arriba y ~40 % abajo (con 78 %: 13 % arriba). */
+const AIRE_ARRIBA = (1 - PAQUETE_ALTO) * (0.13 / 0.22);
 
 function parsePaquete(raw) {
   if (!raw) return null;

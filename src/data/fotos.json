@@ -1,4 +1,10 @@
 {
+  "baldo-baldo-tradicional-1-kg": {
+    "anchos": [
+      640,
+      1280
+    ]
+  },
   "baldo-baldo-tradicional-500-g": {
     "anchos": [
       640,
@@ -35,13 +41,43 @@
       1280
     ]
   },
+  "centenaria-centenaria-1-kg": {
+    "anchos": [
+      640,
+      1280
+    ]
+  },
   "centenaria-centenaria-500-g": {
     "anchos": [
       640,
       1280
     ]
   },
+  "centenaria-centenaria-esencial-1-kg": {
+    "anchos": [
+      640,
+      1280
+    ]
+  },
+  "centenaria-centenaria-esencial-500-g": {
+    "anchos": [
+      640,
+      1280
+    ]
+  },
+  "rei-verde-rei-verde-clasica-1-kg": {
+    "anchos": [
+      640,
+      1280
+    ]
+  },
   "rei-verde-rei-verde-clasica-500-g": {
+    "anchos": [
+      640,
+      1280
+    ]
+  },
+  "rei-verde-rei-verde-premium-1-kg": {
     "anchos": [
       640,
       1280
