@@ -1,14 +1,18 @@
 ---
 import type { SalesMode } from '../config';
+import type { Festive } from '../lib/festive';
+import FestiveHat from './FestiveHat.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 
 interface Props {
   /** Con las ventas en pausa no se muestra el botón del pedido. */
   salesMode?: SalesMode;
+  /** Temporada de fiestas: gorrito sobre el logo. */
+  festive?: Festive | null;
 }
 
-const { salesMode = 'normal' } = Astro.props;
+const { salesMode = 'normal', festive = null } = Astro.props;
 const salesPaused = salesMode === 'pausa';
 
 const links = [
@@ -22,7 +26,10 @@ const links = [
 <header class="sticky top-0 z-30 border-b border-verde-oscuro/10 bg-crema/95 backdrop-blur supports-[backdrop-filter]:bg-crema/85">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
     <a href="#inicio" class="flex items-center gap-2 rounded-md">
-      <Logo size="sm" decorative />
+      <span class="relative inline-flex">
+        <Logo size="sm" decorative />
+        {festive && <FestiveHat season={festive.season} class="pointer-events-none absolute -top-3.5 -left-2.5 w-7 -rotate-[24deg]" />}
+      </span>
       <span class="label sr-only text-xl text-verde-oscuro min-[380px]:not-sr-only">Amargo y Retruco</span>
     </a>
 

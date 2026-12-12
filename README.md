@@ -150,6 +150,12 @@ En `src/config.ts`, `SALES_MODE`:
 En modo encargo, `RESTOCK_DATE` es el día que llega la yerba (por ejemplo `'martes 10/11'`): aparece en el cartel ("Renovamos stock el martes 10/11") y en el aviso del carrito. Con `null` los textos dicen "Muy pronto". Los textos de los carteles están en `PREORDER_TITLE` / `PREORDER_TEXT` y `SALES_PAUSED_TITLE` / `SALES_PAUSED_TEXT`. Después de cambiar el modo, publicá (push) para que Vercel lo despliegue.
 También se puede pisar desde Vercel con la variable de entorno `SALES_MODE` (`normal`, `encargo` o `pausa`) y un redeploy, sin tocar el código.
 
+### Navidad y Año Nuevo
+
+Del 1 al 25 de diciembre la web muestra solas una franja arriba ("¡Felices fiestas! Regalá yerba esta Navidad"), un gorrito de Papá Noel en el logo y en el naipe de la portada, fuegos artificiales de fondo y una guirnalda de luces en el catálogo. Del 26 de diciembre al 6 de enero cambia sola a Año Nuevo: "¡Feliz 2027!" (el año que corresponda) y gorrito de cotillón. El resto del año no aparece nada. Las fechas se toman con la hora de Argentina.
+
+Para apagarlo, en `src/config.ts` poné `FESTIVE_MODE = 'off'` (o `'navidad'` / `'anio-nuevo'` para forzar una temporada). También se puede pisar desde Vercel con la variable de entorno `FESTIVE` (`auto`, `off`, `navidad` o `anio-nuevo`) y un redeploy. Si el dispositivo pide "reducir movimiento", los fuegos y las luces quedan quietos.
+
 ## 6. "Quiénes somos"
 
 Editá **`src/content/quienes-somos.md`**. Es Markdown: párrafos separados por una línea en blanco, `**negrita**` y `*cursiva*`. Arriba (entre los `---`) podés cambiar el título y la etiqueta.

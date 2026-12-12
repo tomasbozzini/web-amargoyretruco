@@ -7,6 +7,7 @@
  * CATALOG_CSV_URL (ver README), no acá.
  */
 
+import type { FestiveMode } from './lib/festive';
 import { formatPrice } from './lib/price';
 
 export const BUSINESS = {
@@ -76,6 +77,19 @@ export const PAYMENT_METHODS = ['Efectivo', 'Transferencia'] as const;
  * false = sin intro.
  */
 export const SHOW_INTRO = true;
+
+/* ------------------------------------------------------------------ */
+/* Fiestas                                                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Detalles de Navidad y Año Nuevo (franja arriba, gorritos, fuegos artificiales, guirnalda):
+ * - 'auto'       → solos según la fecha: Navidad del 1 al 25/12, Año Nuevo del 26/12 al 6/1.
+ * - 'off'        → nunca.
+ * - 'navidad' o 'anio-nuevo' → siempre esa temporada (para probar).
+ * La variable de entorno FESTIVE, si está, pisa este valor.
+ */
+export const FESTIVE_MODE: FestiveMode = 'auto';
 
 /* ------------------------------------------------------------------ */
 /* Modo de venta                                                       */

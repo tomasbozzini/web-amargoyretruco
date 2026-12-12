@@ -4,11 +4,12 @@
  * del Google Sheets en cada pedido al CDN; Vercel cachea la respuesta 5 minutos
  * y la sigue sirviendo mientras se actualiza en segundo plano.
  */
-import { CATALOG_CSV_URL, SALES_MODE as SALES_MODE_ENV } from 'astro:env/server';
+import { CATALOG_CSV_URL, FESTIVE as FESTIVE_ENV, SALES_MODE as SALES_MODE_ENV } from 'astro:env/server';
 import About from '../components/About.astro';
 import CartDrawer from '../components/CartDrawer.astro';
 import Catalog from '../components/Catalog.astro';
 import FAQ from '../components/FAQ.astro';
+import FestiveBar from '../components/FestiveBar.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -18,6 +19,7 @@ import Intro from '../components/Intro.astro';
 import {
   BUSINESS,
   CATALOG_CACHE_CONTROL,
+  FESTIVE_MODE,
   MIN_DELIVERY_AMOUNT,
   ORDER_DISCLAIMER,
   PICKUP_AREA,
@@ -28,21 +30,25 @@ import {
 } from '../config';
 import Base from '../layouts/Base.astro';
 import { loadCatalog } from '../lib/catalog';
+import { festiveSeason } from '../lib/festive';
 
 export const prerender = false;
 
 const catalog = await loadCatalog({ url: CATALOG_CSV_URL });
 /** Modo de venta: src/config.ts, salvo que la variable de entorno SALES_MODE diga otra cosa. */
 const salesMode: SalesMode = SALES_MODE_ENV ?? SALES_MODE;
+/** Navidad / Año Nuevo según la fecha en Argentina (o lo que digan FESTIVE / FESTIVE_MODE). */
+const festive = festiveSeason(new Date(), FESTIVE_ENV ?? FESTIVE_MODE);
 Astro.response.headers.set('Cache-Control', CATALOG_CACHE_CONTROL);
 ---
 
 <Base structuredData intro={SHOW_INTRO}>
   {SHOW_INTRO && <Intro />}
-  <Header salesMode={salesMode} />
+  {festive && <FestiveBar festive={festive} />}
+  <Header salesMode={salesMode} festive={festive} />
   <main id="contenido">
-    <Hero />
-    <Catalog catalog={catalog} salesMode={salesMode} />
+    <Hero festive={festive} />
+    <Catalog catalog={catalog} salesMode={salesMode} festive={festive} />
     <HowToBuy />
     <FAQ />
     <About />

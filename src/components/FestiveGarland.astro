@@ -1,0 +1,77 @@
+---
+/**
+ * Guirnalda de lucecitas para el título del catálogo (decorativa).
+ * Las luces titilan despacio; si el dispositivo pide "reducir movimiento", quedan prendidas.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+// Cinco "comba" de cable; tres lamparitas colgando de cada una.
+const SWAGS = 5;
+const WIDTH = 100;
+const TOP = 5;
+const SAG = 22;
+const wire = Array.from({ length: SWAGS }, (_, i) => `Q ${i * WIDTH + WIDTH / 2} ${TOP + SAG * 2} ${(i + 1) * WIDTH} ${TOP}`).join(' ');
+const colors = ['l1', 'l2', 'l3', 'l4'];
+const bulbs = Array.from({ length: SWAGS }, (_, i) =>
+  [0.25, 0.5, 0.75].map((t) => ({ x: i * WIDTH + t * WIDTH, y: TOP + 2 * SAG * t * (1 - t) })),
+)
+  .flat()
+  .map((b, i) => ({ ...b, color: colors[i % colors.length] }));
+---
+
+<svg viewBox={`0 0 ${SWAGS * WIDTH} 48`} class:list={['guirnalda', className]} aria-hidden="true" focusable="false" data-festive-garland>
+  <path d={`M 0 ${TOP} ${wire}`} fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" />
+  {
+    bulbs.map((b) => (
+      <g class:list={['luz', b.color]}>
+        <rect x={b.x - 3} y={b.y - 1} width="6" height="5" rx="1" fill="currentColor" />
+        <ellipse cx={b.x} cy={b.y + 11} rx="5" ry="7.5" />
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .luz ellipse {
+    fill: var(--luz);
+  }
+  .l1 {
+    --luz: #b5543a;
+  }
+  .l2 {
+    --luz: #e6b450;
+  }
+  .l3 {
+    --luz: #2f5d3a;
+  }
+  .l4 {
+    --luz: #e9a58f;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .luz ellipse {
+      animation: titilar 2.4s ease-in-out infinite;
+    }
+    .l2 ellipse {
+      animation-delay: 0.6s;
+    }
+    .l3 ellipse {
+      animation-delay: 1.2s;
+    }
+    .l4 ellipse {
+      animation-delay: 1.8s;
+    }
+  }
+  @keyframes titilar {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+</style>

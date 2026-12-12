@@ -2,14 +2,25 @@
 import { BUSINESS, MIN_DELIVERY_AMOUNT, PICKUP_AREA, WHATSAPP_GREETING, WHATSAPP_NUMBER } from '../config';
 import { formatPrice } from '../lib/price';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
+import type { Festive } from '../lib/festive';
+import FestiveFireworks from './FestiveFireworks.astro';
+import FestiveHat from './FestiveHat.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+
+interface Props {
+  /** Temporada de fiestas: fuegos artificiales de fondo y gorrito en el naipe del logo. */
+  festive?: Festive | null;
+}
+
+const { festive = null } = Astro.props;
 
 const whatsappUrl = buildWhatsAppUrl(WHATSAPP_NUMBER, WHATSAPP_GREETING);
 ---
 
 <section id="inicio" class="on-dark yerba-texture relative overflow-hidden bg-verde-oscuro text-crema" aria-labelledby="hero-title">
-  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-8 pb-14 sm:pt-16 md:grid-cols-[1.15fr_1fr] md:pb-24">
+  {festive && <FestiveFireworks />}
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pt-8 pb-14 sm:pt-16 md:grid-cols-[1.15fr_1fr] md:pb-24">
     <div class="order-2 md:order-1">
       <p class="label text-xl text-[#e9a58f]">Yerba mate · {BUSINESS.city}</p>
       <h1 id="hero-title" class="mt-2 font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
@@ -50,7 +61,15 @@ const whatsappUrl = buildWhatsAppUrl(WHATSAPP_NUMBER, WHATSAPP_GREETING);
           <span class="naipe-index right-3 bottom-3 rotate-180 text-verde-oscuro"><span>R</span><span class="mt-1 text-terracota"><Icon name="copa" class="size-4" /></span></span>
           <Logo size="lg" />
           <Icon name="mate" class="mt-2 size-8 text-verde sm:mt-3 sm:size-10" />
+          {festive && <FestiveHat season={festive.season} class="absolute -top-9 -right-7 w-20 rotate-[18deg] drop-shadow-lg sm:-top-14 sm:-right-10 sm:w-32" />}
         </div>
+        {
+          festive?.season === 'anio-nuevo' && (
+            <p class="absolute -bottom-6 left-1/2 -translate-x-1/2 -rotate-3 rounded-full bg-terracota px-5 py-1.5 font-display text-2xl whitespace-nowrap text-crema-claro shadow-lg ring-4 ring-verde-oscuro sm:-bottom-7 sm:text-4xl" data-festive-year>
+              ¡Feliz {festive.year}!
+            </p>
+          )
+        }
       </div>
     </div>
   </div>

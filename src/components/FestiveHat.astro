@@ -1,0 +1,45 @@
+---
+/**
+ * Gorrito decorativo: de Papá Noel (Navidad) o de cotillón (Año Nuevo).
+ * Se posiciona desde afuera con `class` (por ejemplo, sobre el logo).
+ */
+import type { FestiveSeason } from '../lib/festive';
+
+interface Props {
+  season: FestiveSeason;
+  class?: string;
+}
+
+const { season, class: className = '' } = Astro.props;
+// El gorrito puede aparecer más de una vez en la página: cada recorte necesita su propio id.
+const clipId = `cono-cotillon-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+{
+  season === 'navidad' ? (
+    <svg viewBox="0 0 64 56" class={className} aria-hidden="true" focusable="false" data-festive-hat="navidad">
+      <path d="M11 42C14 24 26 9 43 8c9-1 15 5 15 14l-4 1c-1-6-5-8-8-6-2 9 4 17 8 25Z" fill="#c2412d" />
+      <path d="M46 17c-2 9 4 17 8 25h-6c-4-7-6-15-2-25Z" fill="#9a3322" />
+      <rect x="6" y="38" width="52" height="13" rx="6.5" fill="#fbf7ee" stroke="#d9cdb0" stroke-width="2" />
+      <circle cx="56.5" cy="24.5" r="6" fill="#fbf7ee" stroke="#d9cdb0" stroke-width="2" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 64 64" class={className} aria-hidden="true" focusable="false" data-festive-hat="anio-nuevo">
+      <defs>
+        <clipPath id={clipId}>
+          <path d="M14 56 32 8l18 48Z" />
+        </clipPath>
+      </defs>
+      <path d="M14 56 32 8l18 48Z" fill="#e9a58f" />
+      <g clip-path={`url(#${clipId})`} fill="#1e3a2b">
+        <path d="M8 40 56 22v7L8 47Z" />
+        <path d="M8 58 56 40v7L8 65Z" />
+      </g>
+      <g clip-path={`url(#${clipId})`} fill="#b5543a">
+        <path d="M8 26 56 8v5L8 31Z" />
+      </g>
+      <ellipse cx="32" cy="56" rx="19" ry="4.5" fill="#fbf7ee" stroke="#d9cdb0" stroke-width="2" />
+      <circle cx="32" cy="8" r="6" fill="#e6b450" stroke="#fbf7ee" stroke-width="2" />
+    </svg>
+  )
+}

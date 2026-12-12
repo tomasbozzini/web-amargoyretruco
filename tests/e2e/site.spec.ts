@@ -520,10 +520,42 @@ test('modo encargo: respeta el stock del Sheets y el mensaje llega como encargo'
 
 test('"Ver yerbas" lleva directo a los productos (no al cartel)', async ({ page }) => {
   await page.goto(PREORDER_SITE);
-  await page.getByRole('link', { name: 'Ver yerbas' }).click();
+  // El botón de la portada (en temporada de fiestas la franja de arriba tiene otro "Ver yerbas").
+  await page.locator('#inicio').getByRole('link', { name: 'Ver yerbas' }).click();
   await expect(page).toHaveURL(/#yerbas$/);
   await expect(page.locator('[data-product]').first()).toBeInViewport();
   await expect(page.locator('[data-sales-banner]')).not.toBeInViewport();
+});
+
+test('fiestas (Navidad): franja con link al catálogo, gorritos, fuegos y guirnalda', async ({ page }) => {
+  await page.goto('/');
+  const bar = page.locator('[data-festive-bar="navidad"]');
+  await expect(bar).toBeVisible();
+  await expect(bar.locator('[data-festive-text]')).toHaveText('¡Felices fiestas! Regalá yerba esta Navidad');
+  await bar.getByRole('link', { name: 'Ver yerbas' }).click();
+  await expect(page).toHaveURL(/#yerbas$/);
+  // Gorrito en el logo del encabezado y en el naipe de la portada.
+  await expect(page.locator('header [data-festive-hat="navidad"]')).toHaveCount(1);
+  await expect(page.locator('#inicio [data-festive-hat="navidad"]')).toHaveCount(1);
+  await expect(page.locator('#inicio [data-festive-fireworks]')).toHaveCount(1);
+  await expect(page.locator('#catalogo [data-festive-garland]')).toHaveCount(1);
+  // Lo decorativo no se lee en voz alta.
+  await expect(page.locator('[data-festive-fireworks]')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('[data-festive-year]')).toHaveCount(0);
+});
+
+test('fiestas (Año Nuevo): saludo con el año y gorrito de cotillón', async ({ page }) => {
+  await page.goto(PREORDER_SITE);
+  await expect(page.locator('[data-festive-bar="anio-nuevo"] [data-festive-text]')).toHaveText(/^¡Feliz 20\d\d! Arrancá el año con mate$/);
+  await expect(page.locator('[data-festive-year]')).toHaveText(/¡Feliz 20\d\d!/);
+  await expect(page.locator('header [data-festive-hat="anio-nuevo"]')).toHaveCount(1);
+  await expect(page.locator('[data-festive-hat="navidad"]')).toHaveCount(0);
+});
+
+test('fiestas apagadas: no aparece nada', async ({ page }) => {
+  await page.goto(PAUSED_SITE);
+  await expect(page.getByRole('heading', { name: /Mate y truco/ })).toBeVisible();
+  await expect(page.locator('[data-festive-bar], [data-festive-hat], [data-festive-fireworks], [data-festive-garland]')).toHaveCount(0);
 });
 
 test.describe('intro del mate', () => {
